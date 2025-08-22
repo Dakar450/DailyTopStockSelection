@@ -1,0 +1,37 @@
+{
+  "data": {
+    "data_path": "/project/model_share/share_1",
+    "fac_name": "fac20250613",
+    "fac_path": "/project/user92backup/fac20250613normed.fea",
+    "corr_name": "daily_spearman_corr0613",
+    "ret_name": "label1",
+    "liquid_name": "can_trade_amt1",
+    "factor_list_path": "/home/user92/model_train/NN_FeatureEngineering/FactorFilted613.json"
+  },
+  "seasons": ["2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4"],
+  "cluster": {
+    "k": 1,
+    "threshold": 0.96,
+    "random_state": 42
+  },
+  "timesplit": {
+    "gap_days": 10,
+    "n_folds": 4,
+    "mode": "shuffle"
+  },
+  "mlp": {     
+    "lr": 0.001,
+    "weight_decay": 0.01,
+    "dropout_rate": 0.1,
+    "w_corr": 0.2,
+    "threshold": 0.05,             
+    "decay_ratio": 0.3,
+    "max_epochs": 40,
+    "batch_size": 8,
+    "patience": 5
+  },
+  "output": {
+    "feature_dir": "/project/user92backup/613AllNN_FE_Features128_20",
+    "model_dir": "/project/user92backup/613AllNN_FE_Models128_20"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "data_path": "/project/model_share/share_1",
+  "fac_name": "fac20250613",
+  "ret_name": "label1",
+  "liquid_name": "can_trade_amt1",
+  "factor_list_path": "/home/user92/model_train/FacSelect613.json",
+  "test_quarters": ["2023Q1", "2023Q2", "2023Q3", "2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4"],
+  "tune": true,
+  "n_startup_trials": 20,
+  "n_trials": 25,
+  "mode": "yweightedret_reg",
+  "eval_metric": "ywrmse",
+  "fixed_params": {
+    "verbosity": -1,
+    "boosting_type": "gbdt",
+    "device": "gpu",
+    "num_threads": 10,
+    "max_depth":20,
+    "max_bin": 255
+  },
+  "default_params": {
+    "learning_rate": 0.007,
+    "lambda_l2": 0.4,
+    "num_leaves": 1200,
+    "min_data_in_leaf": 900,
+    "subsample": 0.8,
+    "colsample_bytree": 0.6
+  },
+  "search_space": {
+    "learning_rate": [0.005, 0.05],
+    "lambda_l2": [0.0, 1.0],
+    "num_leaves": [200, 2000],
+    "min_data_in_leaf": [400, 2000],
+    "subsample": [0.6, 1.0],
+    "colsample_bytree": [0.6, 1.0]
+  },
+  "strategy": {
+    "top_pct": 0.2,
+    "budget": 1.5e9
+  }
+}
